@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TacticsUnitData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/grid_tactics_lite/tactics_unit_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Unit"
+team = 0
+team_color = Color(0.3, 0.6, 1, 1)
+move_range = 4
+sprite_fit = 0
+cell_fill = 0.85
+custom_scale = Vector2(1, 1)
+sprite_offset = Vector2(0, 0)
