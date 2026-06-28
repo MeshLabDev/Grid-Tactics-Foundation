@@ -4,7 +4,7 @@ extends SceneTree
 ##   godot --headless --path <project> -s res://demo/editor_test.gd
 ## Loads demo_editor.tscn (grid + unit children + controller, no glue script) and
 ## asserts the controller auto-registered the units, occupancy is correct, units
-## snapped to their cells, and a full select→path→move round-trip works.
+## snapped to their cells, and a full select->path->move round-trip works.
 
 func _init() -> void:
 	var fails := 0

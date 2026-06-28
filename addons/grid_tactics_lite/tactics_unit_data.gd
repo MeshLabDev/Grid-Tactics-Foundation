@@ -2,9 +2,9 @@
 class_name TacticsUnitData
 extends Resource
 
-## TacticsUnitData — a data-driven unit definition.
+## TacticsUnitData - a data-driven unit definition.
 ##
-## Create these as .tres files in the editor (right-click → New Resource →
+## Create these as .tres files in the editor (right-click -> New Resource ->
 ## TacticsUnitData). Assign your own [member sprite] and pick how it should be
 ## sized on the grid. No code changes needed to add a new unit type.
 

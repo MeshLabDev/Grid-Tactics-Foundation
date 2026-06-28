@@ -1,6 +1,6 @@
 extends SceneTree
 
-## Exercises the real click→select→move signal path (the interactive loop), which
+## Exercises the real click->select->move signal path (the interactive loop), which
 ## the pure-logic selftest doesn't cover. Simulates clicks by emitting the grid's
 ## cell_clicked signal, then awaits the controller's move animation to finish.
 ##   godot --headless --path <project> -s res://demo/interaction_test.gd

@@ -1,14 +1,14 @@
 class_name TacticsController
 extends Node
 
-## TacticsController — the plug-and-play brain of Grid Tactics Lite.
+## TacticsController - the plug-and-play brain of Grid Tactics Lite.
 ##
 ## Wires a [TacticsGrid] to a set of [TacticsUnit]s: click a unit to select it
 ## and show its movement range, click a highlighted cell to move there, click it
 ## again (or empty space) to deselect. Everything is emitted as a signal so your
 ## game can react without touching this script.
 ##
-## Waypoint routing: hold Shift and click reachable cells to drop turn points —
+## Waypoint routing: hold Shift and click reachable cells to drop turn points -
 ## the unit will route through them (total length stays within its move range).
 ## A normal click finishes the move; right-click undoes the last waypoint (or
 ## deselects if there are none).
@@ -86,7 +86,7 @@ func unregister_unit(unit: TacticsUnit) -> void:
 	if selected == unit:
 		_deselect()
 
-# ── Input handling ────────────────────────────────────────────────────────────
+# -- Input handling ------------------------------------------------------------
 func _on_cell_clicked(cell: Vector2i, shift: bool) -> void:
 	if _busy:
 		return
@@ -132,7 +132,7 @@ func _on_cell_hovered(cell: Vector2i) -> void:
 	else:
 		grid.set_path_highlight(_committed_path())
 
-# ── Selection / movement ──────────────────────────────────────────────────────
+# -- Selection / movement ------------------------------------------------------
 func _select(unit: TacticsUnit) -> void:
 	if selected and selected != unit:
 		selected.set_selected(false)
@@ -167,7 +167,7 @@ func _do_move(unit: TacticsUnit, path: Array[Vector2i]) -> void:
 	unit_deselected.emit(unit)
 	move_finished.emit(unit, unit.cell)
 
-# ── Waypoint routing ──────────────────────────────────────────────────────────
+# -- Waypoint routing ----------------------------------------------------------
 ## The fixed points the route must pass through: the unit's cell, then waypoints.
 func _route_points() -> Array[Vector2i]:
 	var pts: Array[Vector2i] = [selected.cell]

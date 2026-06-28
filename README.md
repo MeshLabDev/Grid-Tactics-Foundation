@@ -161,3 +161,11 @@ The full framework builds on this exact core and adds the hard parts:
 MIT — see [`addons/grid_tactics_lite/LICENSE.txt`](addons/grid_tactics_lite/LICENSE.txt).
 Your own art/units remain yours. The placeholder marker is generated in code (no
 third-party assets ship with this addon).
+
+## AI Use
+
+This asset was created by MeshLabDev with the help of an AI coding assistant (Anthropic
+Claude). The product design and feature set were human-directed, and all code and
+documentation were reviewed, tested, and debugged by the developer before release. No
+AI-generated art, audio, 3D models, or other media are included; all screenshots and demo
+media are genuine in-engine captures.

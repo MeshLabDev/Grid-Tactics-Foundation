@@ -2,7 +2,7 @@
 class_name TacticsUnit
 extends Node2D
 
-## TacticsUnit — a single piece on the board, driven by a [TacticsUnitData].
+## TacticsUnit - a single piece on the board, driven by a [TacticsUnitData].
 ##
 ## If the data has a [member TacticsUnitData.sprite] it is shown and sized per
 ## the chosen [enum TacticsUnitData.SpriteFit]. Otherwise a colored placeholder
@@ -24,7 +24,7 @@ signal move_finished
 ## Pixels travelled per second when moving along a path.
 @export var move_speed: float = 360.0
 
-## Logical cell this unit stands on. Settable in the inspector — the unit snaps
+## Logical cell this unit stands on. Settable in the inspector - the unit snaps
 ## to this cell automatically once it can find its grid (a TacticsGrid ancestor).
 @export var cell: Vector2i = Vector2i.ZERO:
 	set(value):

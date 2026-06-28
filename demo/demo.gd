@@ -1,10 +1,10 @@
 extends Node2D
 
-## Grid Tactics Lite — demo.
+## Grid Tactics Lite - demo.
 ## Builds a grid, a few walls, two teams of placeholder units, a camera, and an
 ## on-screen guide entirely in code. Shows how little wiring the addon needs.
 ##
-## Controls: click a blue unit → its move range lights up → click a lit cell to
+## Controls: click a blue unit -> its move range lights up -> click a lit cell to
 ## move. Press SPACE to toggle which team you control. Press R to reset.
 
 const GRID_SIZE := Vector2i(14, 10)
@@ -39,7 +39,7 @@ func _build_controller() -> void:
 	add_child(controller)
 	controller.setup(grid)
 	controller.move_finished.connect(_on_move_finished)
-	controller.unit_selected.connect(func(u: TacticsUnit) -> void: _set_status("Selected %s — click a highlighted cell to move." % u.data.display_name))
+	controller.unit_selected.connect(func(u: TacticsUnit) -> void: _set_status("Selected %s - click a highlighted cell to move." % u.data.display_name))
 	controller.unit_deselected.connect(func(_u: TacticsUnit) -> void: _refresh_status())
 
 func _spawn_units() -> void:
@@ -74,7 +74,7 @@ func _build_ui() -> void:
 	var vbox := VBoxContainer.new()
 	panel.add_child(vbox)
 	var title := Label.new()
-	title.text = "  Grid Tactics Lite — demo  "
+	title.text = "  Grid Tactics Lite - demo  "
 	vbox.add_child(title)
 	_status = Label.new()
 	vbox.add_child(_status)
@@ -82,7 +82,7 @@ func _build_ui() -> void:
 
 func _refresh_status() -> void:
 	var team_name := "BLUE" if controller.active_team == 0 else "RED"
-	_set_status("  Hot-seat: controlling %s. Click a unit → click a lit cell. Shift+click = waypoint · right-click = undo · [SPACE] swap side · [R] reset  " % team_name)
+	_set_status("  Hot-seat: controlling %s. Click a unit -> click a lit cell. Shift+click = waypoint - right-click = undo - [SPACE] swap side - [R] reset  " % team_name)
 
 func _set_status(text: String) -> void:
 	if _status:

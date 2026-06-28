@@ -5,9 +5,9 @@ extends Node2D
 ## Run WINDOWED:  Godot_v4.6.2 --path <project> res://tools/gif_capture.tscn
 ## Frames land in res://marketing/frames/ ; assemble with ffmpeg afterwards.
 
-const W := 900
-const H := 600
-const CELL := 64
+const W := 1280
+const H := 720
+const CELL := 84
 const GSIZE := Vector2i(12, 8)
 
 var grid: TacticsGrid
@@ -97,21 +97,21 @@ func _drive() -> void:
 	# 1) Selected — full movement range.
 	hero.set_selected(true)
 	grid.set_move_highlight(grid.get_reachable_cells(hero.cell, hero.data.move_range, hero))
-	await _hold(14)
+	await _hold(10)
 
 	# 2) Drop waypoint 1 — range now measured from it; path preview to it.
 	grid.set_waypoints([wp1] as Array[Vector2i])
 	grid.set_path_highlight(_stitch([hero.cell, wp1]))
 	var used1 := _stitch([hero.cell, wp1]).size() - 1
 	grid.set_move_highlight(grid.get_reachable_cells(wp1, hero.data.move_range - used1, hero))
-	await _hold(16)
+	await _hold(12)
 
 	# 3) Drop waypoint 2 — route bends through both.
 	grid.set_waypoints([wp1, wp2] as Array[Vector2i])
 	grid.set_path_highlight(_stitch([hero.cell, wp1, wp2]))
 	var used2 := _stitch([hero.cell, wp1, wp2]).size() - 1
 	grid.set_move_highlight(grid.get_reachable_cells(wp2, hero.data.move_range - used2, hero))
-	await _hold(16)
+	await _hold(12)
 
 	# 4) Confirm the move — walk the full multi-leg route deterministically.
 	var full := _stitch([hero.cell, wp1, wp2, dest])
@@ -120,7 +120,7 @@ func _drive() -> void:
 	var pts: Array[Vector2] = []
 	for c: Vector2i in full:
 		pts.append(grid.cell_to_local(c))
-	const STEP := 9.0
+	const STEP := 16.0
 	var seg := 0
 	hero.position = pts[0]
 	while seg < pts.size() - 1:
@@ -139,4 +139,4 @@ func _drive() -> void:
 	# 5) Settle.
 	grid.clear_highlights()
 	hero.set_selected(false)
-	await _hold(10)
+	await _hold(6)

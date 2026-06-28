@@ -2,7 +2,7 @@
 class_name TacticsGrid
 extends Node2D
 
-## TacticsGrid — the logical + visual grid at the heart of Grid Tactics Lite.
+## TacticsGrid - the logical + visual grid at the heart of Grid Tactics Lite.
 ##
 ## Owns the square grid, A* pathfinding, movement-range flood-fill, and the
 ## highlight rendering. It is decoupled from units and game rules: it only knows
@@ -12,11 +12,11 @@ extends Node2D
 ## inspector, and it draws a live preview right in the editor.
 
 ## Emitted when the player left-clicks any in-bounds cell (runtime only).
-## [param shift] is true when Shift was held — used for waypoint routing.
+## [param shift] is true when Shift was held - used for waypoint routing.
 signal cell_clicked(cell: Vector2i, shift: bool)
 ## Emitted when the mouse hovers a new in-bounds cell (runtime only).
 signal cell_hovered(cell: Vector2i)
-## Emitted on right-click — a request to cancel/undo the current action.
+## Emitted on right-click - a request to cancel/undo the current action.
 signal cancel_requested()
 
 @export_group("Dimensions")
@@ -67,7 +67,7 @@ signal cancel_requested()
 		path_highlight_color = value
 		queue_redraw()
 
-# ── State ─────────────────────────────────────────────────────────────────────
+# -- State ---------------------------------------------------------------------
 var _astar: AStarGrid2D = AStarGrid2D.new()
 var _blocked: Dictionary = {}     # Vector2i -> true (walls)
 var _occupied: Dictionary = {}    # Vector2i -> Object (units, props, ...)
@@ -79,7 +79,7 @@ var _hovered: Vector2i = Vector2i(-1, -1)
 func _ready() -> void:
 	_rebuild()
 
-# ── Build / sync ──────────────────────────────────────────────────────────────
+# -- Build / sync --------------------------------------------------------------
 func _rebuild() -> void:
 	_astar.region = Rect2i(Vector2i.ZERO, grid_size)
 	_astar.cell_size = Vector2(cell_size, cell_size)
@@ -92,7 +92,7 @@ func _rebuild() -> void:
 		if is_inside(c):
 			_astar.set_point_solid(c, true)
 
-# ── Coordinate conversion ─────────────────────────────────────────────────────
+# -- Coordinate conversion -----------------------------------------------------
 ## Cell -> the local position of that cell's CENTER (units are children of the grid).
 func cell_to_local(cell: Vector2i) -> Vector2:
 	return Vector2(cell) * float(cell_size) + Vector2(cell_size, cell_size) * 0.5
@@ -108,7 +108,7 @@ func global_to_cell(global_pos: Vector2) -> Vector2i:
 func is_inside(cell: Vector2i) -> bool:
 	return cell.x >= 0 and cell.y >= 0 and cell.x < grid_size.x and cell.y < grid_size.y
 
-# ── Walls ─────────────────────────────────────────────────────────────────────
+# -- Walls ---------------------------------------------------------------------
 func set_blocked(cell: Vector2i, blocked: bool = true) -> void:
 	if blocked:
 		_blocked[cell] = true
@@ -121,7 +121,7 @@ func set_blocked(cell: Vector2i, blocked: bool = true) -> void:
 func is_blocked(cell: Vector2i) -> bool:
 	return _blocked.has(cell)
 
-# ── Occupancy (units, destructibles, anything) ────────────────────────────────
+# -- Occupancy (units, destructibles, anything) --------------------------------
 func set_occupant(cell: Vector2i, who: Object) -> void:
 	if who == null:
 		_occupied.erase(cell)
@@ -141,7 +141,7 @@ func is_walkable(cell: Vector2i, mover: Object = null) -> bool:
 	var occ: Object = _occupied.get(cell, null)
 	return occ == null or occ == mover
 
-# ── Queries ───────────────────────────────────────────────────────────────────
+# -- Queries -------------------------------------------------------------------
 ## All cells reachable from [param origin] within [param max_steps] orthogonal
 ## steps, accounting for walls and other occupants. Excludes the origin itself.
 func get_reachable_cells(origin: Vector2i, max_steps: int, mover: Object = null) -> Array[Vector2i]:
@@ -191,7 +191,7 @@ func _orthogonal(cell: Vector2i) -> Array[Vector2i]:
 		cell + Vector2i.UP,
 	]
 
-# ── Highlights ────────────────────────────────────────────────────────────────
+# -- Highlights ----------------------------------------------------------------
 func set_move_highlight(cells: Array[Vector2i]) -> void:
 	_move_cells.clear()
 	for c: Vector2i in cells:
@@ -213,7 +213,7 @@ func clear_highlights() -> void:
 	_waypoint_cells.clear()
 	queue_redraw()
 
-# ── Input ─────────────────────────────────────────────────────────────────────
+# -- Input ---------------------------------------------------------------------
 func _unhandled_input(event: InputEvent) -> void:
 	if Engine.is_editor_hint():
 		return
@@ -231,7 +231,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_hovered = cell
 			cell_hovered.emit(cell)
 
-# ── Rendering ─────────────────────────────────────────────────────────────────
+# -- Rendering -----------------------------------------------------------------
 func _draw() -> void:
 	# Cell backgrounds (checkerboard + walls).
 	for x: int in grid_size.x:
@@ -245,7 +245,7 @@ func _draw() -> void:
 				col = wall_color
 			draw_rect(rect, col, true)
 
-	# Movement range — inset tiles with a crisp border (reads cleaner than a flat flood).
+	# Movement range - inset tiles with a crisp border (reads cleaner than a flat flood).
 	var inset := cell_size * 0.10
 	var tile := Vector2(cell_size - inset * 2.0, cell_size - inset * 2.0)
 	var border_w := maxf(1.5, cell_size * 0.025)
@@ -254,7 +254,7 @@ func _draw() -> void:
 		draw_rect(Rect2(origin, tile), move_highlight_color, true)
 		draw_rect(Rect2(origin, tile), move_highlight_border_color, false, border_w)
 
-	# Path — a ribbon through cell centres with an arrowhead + target ring.
+	# Path - a ribbon through cell centres with an arrowhead + target ring.
 	if _path_cells.size() >= 2:
 		var pts := PackedVector2Array()
 		for cell: Vector2i in _path_cells:
@@ -264,7 +264,7 @@ func _draw() -> void:
 		draw_arc(dest, cell_size * 0.30, 0.0, TAU, 28, Color(path_highlight_color, 0.55), maxf(1.5, cell_size * 0.03), true)
 		_draw_arrowhead(pts[pts.size() - 2], dest, cell_size * 0.34)
 
-	# Waypoint markers — small diamonds where the player dropped a turn point.
+	# Waypoint markers - small diamonds where the player dropped a turn point.
 	var r := cell_size * 0.14
 	for cell: Vector2i in _waypoint_cells:
 		var c := cell_to_local(cell)
